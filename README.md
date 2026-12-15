@@ -10,8 +10,9 @@ cd odoo-lab
 copy .env.example .env
 copy config\odoo.conf.example config\odoo.conf
 docker compose up -d
-
+```
 ## Repo này quản lý những gì
+```
 | File / thư mục | Vai trò |
 |---|---|
 | `compose.yaml` | Định nghĩa 2 service: Odoo 19.0 và PostgreSQL 15, volume dữ liệu, cổng 8069 |
@@ -22,9 +23,9 @@ docker compose up -d
 | `addons/lab_equipment_request` | Lab 7: workflow duyệt yêu cầu mua thiết bị (phân quyền, record rule, test) |
 | `docs/screenshots/LAB1..LAB8` | Ảnh minh chứng của 8 lab |
 | `.gitignore` | Chặn các file không được commit |
-
-Tóm tắt các giai đoạn thực hiện (Lab 1 – Lab 8)
-
+```
+## Tóm tắt các giai đoạn thực hiện (Lab 1 – Lab 8)
+```
 1. **Dựng hạ tầng Docker:** Cài đặt Docker Desktop (WSL 2), kéo image `odoo:19.0` & `postgres:15`, khởi chạy stack qua `docker compose up -d`.
 2. **Cấu hình hệ thống & Phân quyền:** Tạo database `odoo_lab`, cài đặt các ứng dụng lõi (*CRM, Sales, Purchase, Inventory, Invoicing*), thiết lập công ty (*ABC Trading & Manufacturing*, tiền tệ `VND`) và phân quyền cho các vai trò nhân viên.
 3. **Khai báo Master Data:** Nhập danh mục đối tác (`CUS001`, `SUP001`) và sản phẩm (`P001`, `P002`, `KIT-01`, `SV001`).
@@ -33,3 +34,4 @@ Tóm tắt các giai đoạn thực hiện (Lab 1 – Lab 8)
 6. **Custom Module `lab_sale_extension`:** Kế thừa `sale.order` và view XML để bổ sung trường `Internal Project Code` (không sao chép khi nhân bản đơn).
 7. **Kiểm thử (UAT & Automated Test):** Chạy kiểm thử thủ công và kiểm thử tự động `TransactionCase` trên database test độc lập (`odoo_lab_test`).
 8. **Vận hành & Backup/Restore:** Sao lưu đồng bộ DB + Filestore định dạng `.zip`, khôi phục kiểm chứng sang database `odoo_lab_restore_test` và quản lý mã nguồn theo quy trình Branch / Pull Request.
+```
