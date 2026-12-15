@@ -25,6 +25,12 @@ docker compose up -d
 | `docs/screenshots/LAB1..LAB8` | Ảnh minh chứng của 8 lab |
 | `.gitignore` | Chặn các file không được commit |
 ```
+## Các tệp và thư mục KHÔNG đưa lên Git Repo (Cấu hình trong `.gitignore`)
+* **`.env` và `config/odoo.conf`**: Chứa mật khẩu kết nối database PostgreSQL và Master Password quản trị thực tế.
+* **`backups/` và các tệp dump (`.zip`, `.dump`, `.sql`)**: Dữ liệu sao lưu dung lượng lớn và chứa thông tin nghiệp vụ.
+* **Docker Named Volumes (`db_data`, `odoo_data`)**: Dữ liệu cơ sở dữ liệu PostgreSQL và filestore tệp đính kèm chạy ở môi trường local.
+* **Mã nguồn lõi (Core) của Odoo**: Không tải hay chỉnh sửa trực tiếp mã nguồn lõi của Odoo; chỉ quản lý phần mở rộng qua thư mục `addons/`.
+* **Tệp rác biên dịch và cấu hình cá nhân**: Thư mục `__pycache__/`, các tệp `*.py[cod]`, `.DS_Store` (macOS) và cấu hình IDE cá nhân `.vscode/`.[cite: 7, 9, 19, 38]
 ## Tóm tắt các giai đoạn thực hiện (Lab 1 – Lab 8)
 ```
 1. **Dựng hạ tầng Docker:** Cài đặt Docker Desktop (WSL 2), kéo image `odoo:19.0` & `postgres:15`, khởi chạy stack qua `docker compose up -d`.
