@@ -1,3 +1,4 @@
+# Huỳnh Quang Bảo 079207006037
 # Odoo 19 ERP Lab
 
 Odoo 19.0 Community + PostgreSQL 15 chạy bằng Docker Compose, kèm 3 addon tự viết.
